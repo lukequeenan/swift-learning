@@ -11,5 +11,6 @@
         }
       }
     },
-    "forwardPorts": [8080]
+    "forwardPorts": [8080],
+    "postCreateCommand": "git config --global --add safe.directory '*'"
 }
