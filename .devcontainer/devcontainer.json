@@ -1,0 +1,15 @@
+{
+    "name": "Swift 6.2",
+    "image": "swift:6.2",
+    "customizations": {
+      "vscode": {
+        "extensions": [
+          "swiftlang.swift-vscode"
+        ],
+        "settings": {
+          "lldb.library": "/usr/lib/liblldb.so"
+        }
+      }
+    },
+    "forwardPorts": [8080]
+}

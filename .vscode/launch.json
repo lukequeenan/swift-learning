@@ -1,0 +1,26 @@
+{
+    "configurations": [
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:swift-learning}",
+            "name": "Debug SwiftLearning",
+            "program": "${workspaceFolder:swift-learning}/.build/debug/SwiftLearning",
+            "preLaunchTask": "swift: Build Debug SwiftLearning",
+            "disableASLR": false,
+            "initCommands": ["settings set target.disable-aslr false"]
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:swift-learning}",
+            "name": "Release SwiftLearning",
+            "program": "${workspaceFolder:swift-learning}/.build/release/SwiftLearning",
+            "preLaunchTask": "swift: Build Release SwiftLearning",
+            "disableASLR": false,
+            "initCommands": ["settings set target.disable-aslr false"]
+        }
+    ]
+}
