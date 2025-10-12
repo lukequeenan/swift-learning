@@ -4,7 +4,7 @@
         {
             "label": "swift: Build Debug SwiftLearning",
             "type": "shell",
-            "command": "swift build",
+            "command": "swift build --product SwiftLearning",
             "group": {
                 "kind": "build",
                 "isDefault": true
