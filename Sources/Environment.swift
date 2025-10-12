@@ -3,7 +3,7 @@ import Foundation
 public enum EnvVarError: Error, CustomStringConvertible {
     case malformedEnvVarValue(name: String)
 
-    var description: String {
+    public var description: String {
         switch self {
         case .malformedEnvVarValue(let name):
             return "Malformed environment variable value for name: \(name)"
