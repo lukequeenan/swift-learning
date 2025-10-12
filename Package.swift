@@ -26,11 +26,17 @@ let package = Package(
                 // Server scaffolding
                 .product(name: "Vapor", package: "vapor"),
                 .product(name: "ServiceLifecycle", package: "swift-service-lifecycle"),
+                .product(name: "OpenAPIRuntime", package: "swift-openapi-runtime"),
+                .product(name: "OpenAPIVapor", package: "swift-openapi-vapor"),
 
                 // Telemetry
                 .product(name: "Logging", package: "swift-log"),
             ],
             path: "Sources",
+            plugins: [
+                .plugin(name: "OpenAPIGenerator", package: "swift-openapi-generator")
+            ],
+
         )
     ],
 )

@@ -1,5 +1,6 @@
 import ServiceLifecycle
 import Vapor
+import OpenAPIVapor
 
 func configureServer(_ app: Application) async throws -> ServerService {
     app.middleware.use(RequestLoggerInjectionMiddleware())
@@ -9,12 +10,12 @@ func configureServer(_ app: Application) async throws -> ServerService {
         "ok\n"
     }
 
-    // A route to list TODOs.
-    app.get("todos") { req in
-        [
-            Todo(contents: "example todo")
-        ]
-    }
+    // Create app state.
+    let handler = APIHandler()
+
+    // Register the generated handlers.
+    let transport = VaporTransport(routesBuilder: app)
+    try handler.registerHandlers(on: transport, serverURL: Servers.Server1.url())
 
     return ServerService(app: app)
 }
