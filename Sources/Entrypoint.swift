@@ -16,6 +16,9 @@ struct Entrypoint {
             port: try getOptionalEnvVar("SERVER_PORT") ?? 8080
         )
 
+        // Configure the database
+        try await configureDatabase(app: app)
+
         // Configure the server
         let serverService = try await configureServer(app)
 

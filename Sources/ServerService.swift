@@ -11,7 +11,7 @@ func configureServer(_ app: Application) async throws -> ServerService {
     }
 
     // Create app state.
-    let handler = APIHandler()
+    let handler = APIHandler(db: app.db)
 
     // Register the generated handlers.
     let transport = VaporTransport(routesBuilder: app)

@@ -31,6 +31,10 @@ let package = Package(
 
                 // Telemetry
                 .product(name: "Logging", package: "swift-log"),
+
+                // Database
+                .product(name: "Fluent", package: "fluent"),
+                .product(name: "FluentPostgresDriver", package: "fluent-postgres-driver"),
             ],
             path: "Sources",
             plugins: [
