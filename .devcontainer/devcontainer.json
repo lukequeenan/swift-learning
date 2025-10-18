@@ -1,16 +1,18 @@
 {
-    "name": "Swift 6.2",
-    "image": "swift:6.2",
-    "customizations": {
-      "vscode": {
-        "extensions": [
-          "swiftlang.swift-vscode"
-        ],
-        "settings": {
-          "lldb.library": "/usr/lib/liblldb.so"
-        }
+  "name": "Swift 6.2",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "web",
+  "workspaceFolder": "/workspaces/swift-learning",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "swiftlang.swift-vscode"
+      ],
+      "settings": {
+        "lldb.library": "/usr/lib/liblldb.so"
       }
-    },
-    "forwardPorts": [8080],
-    "postCreateCommand": "git config --global --add safe.directory '*'"
+    }
+  }
+  ,"forwardPorts": [8080]
+  ,"postCreateCommand": "git config --global --add safe.directory '*'"
 }

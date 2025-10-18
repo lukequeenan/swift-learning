@@ -1,0 +1,30 @@
+services:
+  web:
+    image: swift:6.2
+    volumes:
+      - ..:/workspaces/swift-learning:cached
+    command: /bin/sh -c "while sleep 1000; do :; done"
+    ports:
+      - "8080:8080"
+    labels:
+      - "devcontainer.postCreateCommand=git config --global --add safe.directory '*'"
+    environment:
+      LOG_LEVEL: debug
+      POSTGRES_URL: postgres://postgres@postgres:5432/postgres?sslmode=disable
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  postgres:
+    image: postgres:latest
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: postgres
+      POSTGRES_HOST_AUTH_METHOD: trust
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -d $${POSTGRES_DB} -U $${POSTGRES_USER}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
